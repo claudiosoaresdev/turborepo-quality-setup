@@ -11,6 +11,8 @@ G=(git -c user.name=ci -c user.email=ci@example.com)
 mkdir -p "$work" && cd "$work"
 npx --yes create-turbo@latest app -m npm --skip-install >/dev/null
 cd app
+# no CI, sem identidade git, o create-turbo pode não criar o repositório
+[ -d .git ] || git init -q -b main
 
 # limpeza mínima (o que a skill turborepo-setup faz): sem exemplos, com config/*
 rm -rf apps/* packages/*
