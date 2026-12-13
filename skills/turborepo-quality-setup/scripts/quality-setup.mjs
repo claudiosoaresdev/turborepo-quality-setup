@@ -260,7 +260,7 @@ const apply = {
     if (!cur.scripts) stage(pp, tpl(pp))
     const pkg = readJSON('package.json')
     setScript(pkg, 'lint', 'turbo run lint', 'dev')
-    devDeps(pkg, { ...internal('eslint-config'), eslint: '^9.39.5' })
+    devDeps(pkg, { ...internal('eslint-config'), eslint: '^10.0.0' })
     writeJSON('package.json', pkg)
   },
   commitlint() {

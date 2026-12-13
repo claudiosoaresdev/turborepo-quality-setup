@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs'
 
 import eslint from '@eslint/js'
 import eslintConfigPrettier from 'eslint-config-prettier'
-import eslintPluginPrettier from 'eslint-plugin-prettier'
 import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import globals from 'globals'
 import tseslint from 'typescript-eslint'
@@ -43,7 +42,6 @@ export const ignores = {
  */
 export const projectRules = {
   plugins: {
-    prettier: eslintPluginPrettier,
     'simple-import-sort': simpleImportSort,
   },
   rules: {
@@ -60,7 +58,6 @@ export const projectRules = {
       },
     ],
     '@typescript-eslint/no-explicit-any': 'off',
-    'prettier/prettier': ['error', { endOfLine: 'auto' }],
     'simple-import-sort/imports': [
       'error',
       {
@@ -94,7 +91,8 @@ export default tseslint.config(
       globals: { ...globals.node },
     },
   },
-  // desliga regras de estilo conflitantes — precisa vir depois dos presets
+  // desliga as regras de estilo que brigam com o Prettier — precisa vir depois dos presets.
+  // A formatação fica só com o Prettier (format, lint-staged e format:check no CI).
   eslintConfigPrettier,
   projectRules,
 )

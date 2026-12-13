@@ -4,7 +4,7 @@
 [![Validate](https://github.com/claudiosoaresdev/turborepo-quality-setup/actions/workflows/validate.yml/badge.svg)](https://github.com/claudiosoaresdev/turborepo-quality-setup/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Skill para agentes de IA que monta a parte de qualidade de um monorepo [Turborepo](https://turborepo.com): pacotes de configuração compartilhados em `config/`, configs da raiz, tarefas no `turbo.json` e CI no GitHub Actions. Um commit por pacote, numa branch do gitflow.
+Skill para agentes de IA que monta a parte de qualidade de um monorepo [Turborepo](https://turborepo.com): pacotes de configuração compartilhados em `config/`, configs da raiz, tarefas no `turbo.json` e CI no GitHub Actions. Um commit validado por pacote, numa branch `feature/quality-config`.
 
 > As configs não são escritas de cabeça pelo agente: são templates testados, aplicados por um script que formata e valida cada passo.
 
@@ -36,7 +36,7 @@ O escopo é o nome do `package.json` da raiz. A skill troca o `__SCOPE__` dos te
 | --- | --- |
 | prettier | `prettier` |
 | typescript | `typescript` **6.0.3** (fixado: o `typescript-eslint` ainda exige versão abaixo de 6.1) |
-| eslint | `eslint` ^9.39, `@eslint/js`, `typescript-eslint`, `eslint-config-next`, `eslint-config-prettier`, `eslint-plugin-prettier`, `eslint-plugin-react-hooks`, `eslint-plugin-simple-import-sort`, `globals` |
+| eslint | `eslint` 10, `@eslint/js`, `typescript-eslint`, `eslint-config-next`, `eslint-config-prettier`, `eslint-plugin-react-hooks`, `eslint-plugin-simple-import-sort`, `globals` |
 | commitlint | `@commitlint/cli`, `@commitlint/config-conventional` |
 | lint-staged | `lint-staged` |
 | husky | `husky` 9 |
@@ -46,10 +46,10 @@ O escopo é o nome do `package.json` da raiz. A skill troca o `__SCOPE__` dos te
 ## Como funciona
 
 1. **Pré-checagem** (`detect`): working tree limpo, git, workspace `config/*` registrado, gerenciador de pacotes e arquivos que já existem.
-2. **Branch** `feature/quality-config` a partir da `develop` (git-flow, se instalado).
+2. **Branch** `feature/quality-config`: a partir da `develop` se o repo usa gitflow; senão, a partir da branch atual (a skill pergunta antes de criar `develop`).
 3. **Nove passos, um commit cada**, nesta ordem: `prettier` → `typescript` → `eslint` → `commitlint` → `lint-staged` → `husky` → `vitest` → `playwright` → `ci`. Em cada passo o script aplica os templates, você instala as dependências e o script formata e valida antes do commit.
 4. **Validação final:** instalação limpa, `format:check` e `turbo run lint check-types test build`.
-5. **Fechar a feature** na `develop`, só com o seu ok. Nada de push sem pedido.
+5. **Fechar a feature** (merge na `develop` ou PR), só com o seu ok. Nada de push sem pedido.
 
 Arquivos que já existem e são diferentes dos templates não são sobrescritos: o script para e mostra a diferença.
 
@@ -137,11 +137,16 @@ skills/turborepo-quality-setup/
 
 | Ponto | Motivo |
 | --- | --- |
-| TypeScript 6.0.3 | O `typescript-eslint` exige `<6.1.0`; o TypeScript 7 nativo quebra o lint |
-| ESLint 9, não 10 | O lint-staged usa a flag `v10_config_lookup_from_file`, do ESLint 9, para achar a config de cada pacote |
-| `eslint-plugin-prettier` | Padrão destes pacotes: a regra `prettier/prettier` aponta formatação errada no lint |
+| TypeScript 6.0.3 | O `typescript-eslint` e o `eslint-config-next` exigem `<6.1.0`; o TypeScript 7 nativo quebra o lint. A pin sai quando os dois aceitarem o 7 |
+| ESLint 10 | Acha a config a partir do diretório de cada arquivo, então o lint-staged na raiz usa o `eslint.config.mjs` de cada app, sem flag |
+| Prettier separado do ESLint | `eslint-config-prettier` desliga as regras de estilo e o Prettier formata. Sem `eslint-plugin-prettier`: lint mais rápido e a mesma política da `nextjs-quality-setup` |
 | Tarefa `transit` no turbo | Padrão do guia de Vitest do Turborepo, para cache correto entre pacotes |
 | CI só com qualidade | O job de e2e depende de um app web: acrescente quando existir |
+
+## Testes
+
+- **Unitários** (`tests/quality-setup.test.mjs`): `detect`, `apply` de cada pacote, troca do escopo e a recusa (código 2) quando um arquivo existente é diferente.
+- **Ponta a ponta** (`tests/e2e.sh`): cria um monorepo com o `create-turbo`, roda os 9 passos com install, `finish` e commit, prova que o hook rejeita mensagem fora do padrão, faz `npm ci` limpo e roda `format:check` e `turbo run lint check-types test build`. Roda no CI a cada push.
 
 ## Skills relacionadas
 

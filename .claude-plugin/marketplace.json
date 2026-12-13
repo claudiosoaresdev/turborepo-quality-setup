@@ -10,7 +10,7 @@
     {
       "name": "turborepo-quality-setup",
       "description": "Skill que cria os pacotes de qualidade compartilhados de um monorepo Turborepo (ESLint, Prettier, TypeScript, commitlint, lint-staged, Husky, Vitest e Playwright) e o CI, com um commit por pacote.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "source": "./",
       "category": "development"
     }
