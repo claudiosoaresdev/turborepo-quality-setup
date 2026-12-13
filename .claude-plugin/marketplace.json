@@ -1,0 +1,18 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "turborepo-quality-setup",
+  "description": "Skill que cria os pacotes de qualidade compartilhados de um monorepo Turborepo (ESLint, Prettier, TypeScript, commitlint, lint-staged, Husky, Vitest e Playwright) e o CI, com um commit por pacote.",
+  "owner": {
+    "name": "Claudio Soares",
+    "url": "https://github.com/claudiosoaresdev"
+  },
+  "plugins": [
+    {
+      "name": "turborepo-quality-setup",
+      "description": "Skill que cria os pacotes de qualidade compartilhados de um monorepo Turborepo (ESLint, Prettier, TypeScript, commitlint, lint-staged, Husky, Vitest e Playwright) e o CI, com um commit por pacote.",
+      "version": "1.0.0",
+      "source": "./",
+      "category": "development"
+    }
+  ]
+}

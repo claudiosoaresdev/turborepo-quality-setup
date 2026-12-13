@@ -1,0 +1,28 @@
+name: Problema
+description: A skill não fez o que deveria
+labels: [bug]
+body:
+  - type: input
+    id: agente
+    attributes:
+      label: Agente e versão
+      placeholder: "Claude Code 2.x, Codex CLI, Antigravity..."
+    validations:
+      required: true
+  - type: textarea
+    id: pedido
+    attributes:
+      label: O que você pediu ao agente
+    validations:
+      required: true
+  - type: textarea
+    id: resultado
+    attributes:
+      label: O que aconteceu e o que você esperava
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto do projeto
+      description: Stack, gerenciador de pacotes, sistema operacional. Não cole segredos.

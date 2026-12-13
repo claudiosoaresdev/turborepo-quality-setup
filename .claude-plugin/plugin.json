@@ -1,0 +1,22 @@
+{
+  "name": "turborepo-quality-setup",
+  "description": "Skill que cria os pacotes de qualidade compartilhados de um monorepo Turborepo (ESLint, Prettier, TypeScript, commitlint, lint-staged, Husky, Vitest e Playwright) e o CI, com um commit por pacote.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Claudio Soares",
+    "url": "https://github.com/claudiosoaresdev"
+  },
+  "homepage": "https://github.com/claudiosoaresdev/turborepo-quality-setup#readme",
+  "repository": "https://github.com/claudiosoaresdev/turborepo-quality-setup",
+  "license": "MIT",
+  "keywords": [
+    "turborepo",
+    "monorepo",
+    "eslint",
+    "prettier",
+    "husky",
+    "commitlint",
+    "vitest",
+    "playwright"
+  ]
+}
